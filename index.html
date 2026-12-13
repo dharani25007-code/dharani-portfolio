@@ -912,6 +912,8 @@
     .github-strip {
       border-bottom: 1px solid var(--border);
       padding: 48px 0;
+      position: relative;
+      z-index: 2;
     }
 
     .github-inner {
@@ -924,9 +926,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .gh-title-wrap {
+      display: flex;
+      align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .gh-title {
@@ -935,7 +944,84 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--g);
-      opacity: 0.7;
+      opacity: 0.85;
+    }
+
+    .gh-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 20px;
+      padding: 3px 10px;
+    }
+
+    .gh-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--g);
+      box-shadow: 0 0 8px var(--g);
+      animation: glow-pulse 2s infinite;
+    }
+
+    .gh-live-badge.is-cached .gh-live-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      animation: none;
+    }
+
+    .gh-live-badge.is-fallback .gh-live-dot {
+      background: var(--accent-indigo);
+      box-shadow: 0 0 8px var(--accent-indigo);
+      animation: none;
+    }
+
+    .gh-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gh-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      border-radius: 8px;
+    }
+
+    .gh-tab {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gh-tab:hover {
+      color: var(--text);
+    }
+
+    .gh-tab.active {
+      color: var(--g);
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
     }
 
     .gh-link {
@@ -943,32 +1029,279 @@
       font-size: 9px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--muted2);
+      color: var(--muted);
       text-decoration: none;
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      border-radius: 8px;
+      padding: 7px 13px;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.015);
     }
 
     .gh-link:hover {
       border-color: var(--g);
       color: var(--g);
+      background: rgba(16, 185, 129, 0.05);
     }
 
-    .gh-img-wrap {
+    .gh-card {
       width: 100%;
       border: 1px solid var(--border);
-      padding: 16px;
-      background: #0d1117;
+      border-radius: 16px;
+      background: rgba(13, 18, 34, 0.72);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gh-card:hover {
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 0 24px rgba(16, 185, 129, 0.06);
+    }
+
+    .gh-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .gh-stat {
+      padding: 14px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gh-stat:last-child {
+      border-right: none;
+    }
+
+    .gh-stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    .gh-stat-val {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.2;
+    }
+
+    .gh-stat-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--g);
+      opacity: 0.85;
+    }
+
+    .gh-stage {
+      position: relative;
+      padding: 20px 22px 10px;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .gh-svg-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    .gh-svg-wrap.is-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .gh-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gh-svg-wrap.is-scroll svg {
+      min-width: 720px;
+    }
+
+    .gh-skeleton {
+      width: 100%;
+      height: 190px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted2);
+      position: relative;
       overflow: hidden;
     }
 
-    .gh-img-wrap img {
+    .gh-skeleton-pulse {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(16, 185, 129, 0.2);
+      border-top-color: var(--g);
+      animation: gh-spin 0.9s linear infinite;
+    }
+
+    @keyframes gh-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .gh-tooltip {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(7, 10, 19, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(16, 185, 129, 0.14);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      transition: left 0.08s ease-out, top 0.08s ease-out;
+    }
+
+    .gh-tooltip strong {
+      color: var(--g);
+      font-weight: 600;
+    }
+
+    .gh-tooltip span {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 0.5px;
+    }
+
+    .gh-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.01);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted2);
+      letter-spacing: 0.8px;
+    }
+
+    .gh-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .gh-legend[hidden],
+    .gh-tooltip[hidden] {
+      display: none;
+    }
+
+    .gh-leg-sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .gh-fallback-img {
       width: 100%;
       display: block;
+      filter: invert(0.92) hue-rotate(180deg) saturate(1.1);
+      border-radius: 6px;
+    }
+
+    .gh-error-box {
+      width: 100%;
+      padding: 36px 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gh-retry-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 8px;
+      color: var(--g);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gh-retry-btn:hover {
+      background: var(--g);
+      color: #020a06;
+    }
+
+    @media(max-width:900px) {
+      .github-inner {
+        padding: 0 24px;
+      }
+    }
+
+    @media(max-width:700px) {
+      .gh-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gh-stat:nth-child(2n) {
+        border-right: none;
+      }
+
+      .gh-stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .gh-stage {
+        padding: 16px 12px 10px;
+      }
+
+      .gh-card-foot {
+        padding: 12px 14px;
+      }
     }
 
     @media(max-width:900px) {
@@ -2280,11 +2613,11 @@
     }
 
     /* ═══ SPOTLIGHT BORDERS ════════════════════════════════════════════════════ */
-    .proj, .exp-item, .cert-card, .focus-card {
+    .proj, .exp-item, .cert-card, .focus-card, .gh-card {
       position: relative;
     }
     
-    .proj::before, .exp-item::before, .cert-card::before, .focus-card::before {
+    .proj::before, .exp-item::before, .cert-card::before, .focus-card::before, .gh-card::before {
       content: '';
       position: absolute;
       inset: -1px;
@@ -2309,7 +2642,7 @@
       transition: opacity 0.4s ease;
     }
 
-    .proj:hover::before, .exp-item:hover::before, .cert-card:hover::before, .focus-card:hover::before {
+    .proj:hover::before, .exp-item:hover::before, .cert-card:hover::before, .focus-card:hover::before, .gh-card:hover::before {
       opacity: 1;
     }
 
@@ -2664,22 +2997,72 @@
   </div>
 
   <!-- ═══ 5. GITHUB CONTRIBUTIONS ══════════════════════════════════════════ -->
-  <div class="github-strip rv">
+  <div class="github-strip rv" id="github-activity">
     <div class="github-inner">
       <div class="gh-header">
-        <div class="gh-title">// GitHub Activity</div>
-        <a href="https://github.com/dharani25007-code" target="_blank" class="gh-link">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="11">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
-          </svg>
-          @dharani25007-code · 16 repos
-        </a>
+        <div class="gh-title-wrap">
+          <div class="gh-title">// GitHub Activity</div>
+          <span class="gh-live-badge" id="gh-live-badge">
+            <span class="gh-live-dot"></span>
+            <span id="gh-live-text">SYNCING</span>
+          </span>
+        </div>
+        <div class="gh-actions">
+          <div class="gh-tabs" role="tablist" aria-label="GitHub activity view">
+            <button type="button" class="gh-tab active" data-gh-view="30d" role="tab" aria-selected="true">30D Graph</button>
+            <button type="button" class="gh-tab" data-gh-view="90d" role="tab" aria-selected="false">90D Trend</button>
+            <button type="button" class="gh-tab" data-gh-view="year" role="tab" aria-selected="false">1Y Calendar</button>
+          </div>
+          <a href="https://github.com/dharani25007-code" target="_blank" rel="noopener" class="gh-link" id="gh-profile-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="11">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
+            </svg>
+            <span id="gh-repo-label">@dharani25007-code · 22 repos</span>
+          </a>
+        </div>
       </div>
-      <div class="gh-img-wrap">
-        <img
-          src="https://github-readme-activity-graph.vercel.app/graph?username=dharani25007-code&bg_color=0d1117&color=4ecdc4&line=4ecdc4&point=ffffff&area=true&area_color=4ecdc420&hide_border=true&radius=4&cache_seconds=1800"
-          alt="GitHub Activity Graph" loading="lazy" />
+
+      <div class="gh-card" id="gh-card">
+        <div class="gh-stats-row">
+          <div class="gh-stat">
+            <span class="gh-stat-label">Last Year</span>
+            <span class="gh-stat-val" id="gh-stat-total">—</span>
+          </div>
+          <div class="gh-stat">
+            <span class="gh-stat-label">Active Days</span>
+            <span class="gh-stat-val" id="gh-stat-active">—</span>
+          </div>
+          <div class="gh-stat">
+            <span class="gh-stat-label">Current Streak</span>
+            <span class="gh-stat-val" id="gh-stat-streak">—</span>
+          </div>
+          <div class="gh-stat">
+            <span class="gh-stat-label">Peak Day</span>
+            <span class="gh-stat-val" id="gh-stat-peak">—</span>
+          </div>
+        </div>
+
+        <div class="gh-stage" id="gh-stage">
+          <div class="gh-skeleton" id="gh-loading">
+            <div class="gh-skeleton-pulse"></div>
+            <span>Loading live contribution graph...</span>
+          </div>
+          <div class="gh-tooltip" id="gh-tooltip" hidden></div>
+        </div>
+
+        <div class="gh-card-foot" id="gh-card-foot">
+          <span class="gh-foot-note" id="gh-foot-note">dharani25007-code · Last 30 days contribution velocity</span>
+          <div class="gh-legend" id="gh-legend" hidden>
+            <span>Less</span>
+            <span class="gh-leg-sw" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)"></span>
+            <span class="gh-leg-sw" style="background:#064e3b"></span>
+            <span class="gh-leg-sw" style="background:#059669"></span>
+            <span class="gh-leg-sw" style="background:#10b981"></span>
+            <span class="gh-leg-sw" style="background:#34d399"></span>
+            <span>More</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2699,7 +3082,7 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
         <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-        <button class="filter-btn" data-filter="utility">Utilities &amp; Games</button>
+        <button class="filter-btn" data-filter="utility">Utilities &amp; Apps</button>
       </div>
     </div>
     <div class="projects-list rv">
@@ -2734,22 +3117,31 @@
           </a>
         </div>
       </div>
-      <div class="proj" data-category="ai fullstack" onclick="window.open('https://github.com/dharani25007-code/DevMind-','_blank')">
+      <div class="proj" data-category="utility" onclick="window.open('https://github.com/dharani25007-code/Zyro','_blank')">
         <div class="proj-num">02</div>
         <div class="proj-info">
-          <div class="proj-name">DevMind</div>
-          <div class="proj-sub">UNIFIED AI DEVELOPER LEARNING PLATFORM</div>
+          <div class="proj-name">Zyro</div>
+          <div class="proj-sub">GYRO-ORBITAL LAUNCHER · HOLO GITHUB WIDGET <span style="color:var(--g);margin-left:8px;">●
+              v2.0 APK</span></div>
         </div>
         <div class="proj-body">
-          <div class="proj-desc">3 tools in 1 — SQLens (natural language → SQL), GitNarrate (GitHub repos → podcast
-            audio), DSAVisualizer (60+ animated algorithm visualizations).</div>
+          <div class="proj-desc">Futuristic Android app unifying a 0ms Gyro-Orbital radial launcher (1–24 nodes), live
+            1:1 notification-tab badge HUD, and an 880×480 holographic GitHub companion widget with 11 3D companions,
+            18-week LED matrix &amp; 15-min autonomous sync.</div>
           <div class="proj-tags">
-            <span class="ptag">React</span><span class="ptag">Vite</span><span class="ptag">Flask</span><span
-              class="ptag">Groq API</span><span class="ptag">SQLite</span>
+            <span class="ptag">Kotlin</span><span class="ptag">Android SDK</span><span class="ptag">AppWidget</span><span
+              class="ptag">WorkManager</span><span class="ptag">GitHub API</span>
           </div>
         </div>
-        <div class="proj-link">
-          <a href="https://github.com/dharani25007-code/DevMind" target="_blank" onclick="event.stopPropagation()">
+        <div class="proj-link" style="flex-direction:column;gap:12px;">
+          <a href="https://github.com/dharani25007-code/Zyro/releases/tag/latest" target="_blank" onclick="event.stopPropagation()"
+            style="color:var(--g);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            Get APK
+          </a>
+          <a href="https://github.com/dharani25007-code/Zyro" target="_blank" onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
@@ -2757,30 +3149,31 @@
           </a>
         </div>
       </div>
-      <div class="proj" data-category="utility" onclick="window.open('https://dharani25007-code.github.io/toolzen/','_blank')">
+      <div class="proj" data-category="ai fullstack" onclick="window.open('https://skillsync-iota-roan.vercel.app/','_blank')">
         <div class="proj-num">03</div>
         <div class="proj-info">
-          <div class="proj-name">TOOLZEN</div>
-          <div class="proj-sub">50+ BROWSER UTILITY TOOLS · NO INSTALL <span style="color:var(--g);margin-left:8px;">●
+          <div class="proj-name">SkillSync</div>
+          <div class="proj-sub">AI CANDIDATE RANKING · PROCTORED EXAMS <span style="color:var(--g);margin-left:8px;">●
               DEPLOYED</span></div>
         </div>
         <div class="proj-body">
-          <div class="proj-desc">Swiss Army knife for the browser — QR designer, file converters, text & image
-            utilities, and a Claude AI assistant. Fully client-side. Zero backend. Zero signup.</div>
+          <div class="proj-desc">5-signal AI candidate ranking &amp; proctor-hardened verification platform (INDIA RUNS
+            Hackathon). Streams 100K candidate profiles in &lt;5MB RAM with 0% honeypot rate and Groq + OpenRouter
+            fallback exams.</div>
           <div class="proj-tags">
-            <span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">Vanilla JS</span><span
-              class="ptag">Claude API</span>
+            <span class="ptag">React</span><span class="ptag">FastAPI</span><span class="ptag">PostgreSQL</span><span
+              class="ptag">Groq API</span><span class="ptag">JWT</span>
           </div>
         </div>
         <div class="proj-link" style="flex-direction:column;gap:12px;">
-          <a href="https://dharani25007-code.github.io/toolzen/" target="_blank" onclick="event.stopPropagation()"
+          <a href="https://skillsync-iota-roan.vercel.app/" target="_blank" onclick="event.stopPropagation()"
             style="color:var(--g);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
             View Live
           </a>
-          <a href="https://github.com/dharani25007-code/TOOLZEN" target="_blank" onclick="event.stopPropagation()">
+          <a href="https://github.com/dharani25007-code/skillsync" target="_blank" onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
@@ -2788,22 +3181,23 @@
           </a>
         </div>
       </div>
-      <div class="proj" data-category="utility"
-        onclick="window.open('https://github.com/dharani25007-code/Student-Data-Management-System','_blank')">
+      <div class="proj" data-category="ai fullstack"
+        onclick="window.open('https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education','_blank')">
         <div class="proj-num">04</div>
         <div class="proj-info">
-          <div class="proj-name">Student-Data-Management-System</div>
-          <div class="proj-sub">TERMINAL-BASED ACADEMIC RECORD SYSTEM</div>
+          <div class="proj-name">RAGMind</div>
+          <div class="proj-sub">SELF-HEALING RAG PIPELINE · AI STUDY ASSISTANT</div>
         </div>
         <div class="proj-body">
-          <div class="proj-desc">Clean menu-driven CLI with full CRUD on student records. Persistent Python file
-            storage. The first project — the one that proved I could actually build things.</div>
+          <div class="proj-desc">AI study assistant that auto-corrects retrieval errors and answers questions from
+            uploaded study files. Self-healing RAG pipeline with Groq LLaMA — built for education at scale.</div>
           <div class="proj-tags">
-            <span class="ptag">Python</span><span class="ptag">File I/O</span><span class="ptag">CLI</span>
+            <span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">FastAPI</span><span
+              class="ptag">Groq</span><span class="ptag">RAG</span>
           </div>
         </div>
         <div class="proj-link">
-          <a href="https://github.com/dharani25007-code/Student-Data-Management-System" target="_blank"
+          <a href="https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education" target="_blank"
             onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
@@ -2835,24 +3229,22 @@
           </a>
         </div>
       </div>
-      <div class="proj" data-category="ai fullstack"
-        onclick="window.open('https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education','_blank')">
+      <div class="proj" data-category="ai fullstack" onclick="window.open('https://github.com/dharani25007-code/DevMind-','_blank')">
         <div class="proj-num">06</div>
         <div class="proj-info">
-          <div class="proj-name">RAGMind</div>
-          <div class="proj-sub">SELF-HEALING RAG PIPELINE · AI STUDY ASSISTANT</div>
+          <div class="proj-name">DevMind</div>
+          <div class="proj-sub">UNIFIED AI DEVELOPER LEARNING PLATFORM</div>
         </div>
         <div class="proj-body">
-          <div class="proj-desc">AI study assistant that auto-corrects retrieval errors and answers questions from
-            uploaded study files. Self-healing RAG pipeline with Groq LLaMA — built for education at scale.</div>
+          <div class="proj-desc">3 tools in 1 — SQLens (natural language → SQL), GitNarrate (GitHub repos → podcast
+            audio), DSAVisualizer (60+ animated algorithm visualizations).</div>
           <div class="proj-tags">
-            <span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">FastAPI</span><span
-              class="ptag">Groq</span><span class="ptag">RAG</span>
+            <span class="ptag">React</span><span class="ptag">Vite</span><span class="ptag">Flask</span><span
+              class="ptag">Groq API</span><span class="ptag">SQLite</span>
           </div>
         </div>
         <div class="proj-link">
-          <a href="https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education" target="_blank"
-            onclick="event.stopPropagation()">
+          <a href="https://github.com/dharani25007-code/DevMind" target="_blank" onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
@@ -2860,30 +3252,30 @@
           </a>
         </div>
       </div>
-      <div class="proj" data-category="utility" onclick="window.open('https://dharani25007-code.github.io/echo-snake./','_blank')">
+      <div class="proj" data-category="utility" onclick="window.open('https://dharani25007-code.github.io/toolzen/','_blank')">
         <div class="proj-num">07</div>
         <div class="proj-info">
-          <div class="proj-name">Echo Snake</div>
-          <div class="proj-sub">GHOST-TRAIL SNAKE GAME · HTML5 CANVAS <span style="color:var(--g);margin-left:8px;">●
+          <div class="proj-name">TOOLZEN</div>
+          <div class="proj-sub">50+ BROWSER UTILITY TOOLS · NO INSTALL <span style="color:var(--g);margin-left:8px;">●
               DEPLOYED</span></div>
         </div>
         <div class="proj-body">
-          <div class="proj-desc">A twist on classic Snake — your ghost follows your exact path with a 5-second delay.
-            Don't collide with your own past. Pure vanilla JS with HTML5 Canvas. Playable live.</div>
+          <div class="proj-desc">Swiss Army knife for the browser — QR designer, file converters, text &amp; image
+            utilities, and a Claude AI assistant. Fully client-side. Zero backend. Zero signup.</div>
           <div class="proj-tags">
-            <span class="ptag">HTML5</span><span class="ptag">Canvas API</span><span class="ptag">Vanilla JS</span><span
-              class="ptag">Game Dev</span>
+            <span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">Vanilla JS</span><span
+              class="ptag">Claude API</span>
           </div>
         </div>
         <div class="proj-link" style="flex-direction:column;gap:12px;">
-          <a href="https://dharani25007-code.github.io/echo-snake./" target="_blank" onclick="event.stopPropagation()"
+          <a href="https://dharani25007-code.github.io/toolzen/" target="_blank" onclick="event.stopPropagation()"
             style="color:var(--g);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
-            Play Live
+            View Live
           </a>
-          <a href="https://github.com/dharani25007-code/echo-snake." target="_blank" onclick="event.stopPropagation()">
+          <a href="https://github.com/dharani25007-code/TOOLZEN" target="_blank" onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
@@ -3445,7 +3837,7 @@
         dot.style.top = my + 'px';
         
         // Spotlight borders logic
-        const spotlightCards = document.querySelectorAll('.proj, .exp-item, .cert-card, .focus-card');
+        const spotlightCards = document.querySelectorAll('.proj, .exp-item, .cert-card, .focus-card, .gh-card');
         spotlightCards.forEach(card => {
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
@@ -3594,35 +3986,35 @@ World's first Tanglish AI coding assistant — built in semester 1.
 - Tech: Python, Flask, SocketIO, HTML/CSS/JS, OpenRouter API, SQLite
 - GitHub: https://github.com/dharani25007-code/codebuddy
 
-### 2. DevMind — AI Developer Learning Platform
-3 tools: SQLens (English→SQL), GitNarrate (repo→podcast audio), DSAVisualizer (60+ algorithms animated)
-- Tech: React, Vite, Flask, Groq API, SQLite
-- GitHub: https://github.com/dharani25007-code/DevMind-
+### 2. Zyro — Gyro-Orbital Android Launcher & Holographic GitHub Widget
+Futuristic Android app unifying a 0ms wallpaper-native Gyro-Orbital radial launcher (1–24 nodes), live 1:1 notification-tab badge HUD, and an 880×480 holographic GitHub streak widget with 11 standing 3D companions, 18-week LED matrix, and 15-minute autonomous sync.
+- Tech: Kotlin 1.9, Android SDK (API 26–34), AppWidgetProvider, WorkManager, AlarmManager, NotificationListenerService, GitHub GraphQL/API
+- GitHub: https://github.com/dharani25007-code/Zyro · APK Release: https://github.com/dharani25007-code/Zyro/releases/tag/latest
 
-### 3. TOOLZEN — 50+ Browser Utility Tools
-QR designer, file converters, image tools, JSON formatter, password generator, Claude AI assistant.
-100% client-side — zero backend, zero signup. Installable PWA with offline mode.
-- GitHub: https://github.com/dharani25007-code/toolzen · Live: https://dharani25007-code.github.io/toolzen/
+### 3. SkillSync — AI Candidate Ranking & Proctoring Platform (LIVE)
+Built for Track 1 of the INDIA RUNS Hackathon by Redrob. 5-signal AI scoring engine (Career Relevance 30%, Skills Depth 25%, Behavioral 20%, Experience 15%, Education 10%) with Top-50 streaming scorer across 100K candidate profiles (<5MB RAM), honeypot fraud detection (0% honeypot rate in top 100), and proctor-hardened server-verified exams using Groq + OpenRouter fallback chain.
+- Tech: React 18, Vite 5, Tailwind CSS, FastAPI, PostgreSQL (Supabase), SQLAlchemy, JWT, Bcrypt, Groq API, OpenRouter
+- GitHub: https://github.com/dharani25007-code/skillsync · Live: https://skillsync-iota-roan.vercel.app/
 
-### 4. Student ERP — Desktop Academic Record System
-Full CRUD, dark-themed GUI, role-based login, CSV import/export, live audit log.
-- Tech: Python, tkinter, SQLite
-- GitHub: https://github.com/dharani25007-code/Student-Data-Management-System
+### 4. RAGMind — Self-Healing RAG Study Assistant
+Auto-corrects retrieval errors in real time. Answers questions from uploaded study files.
+- Tech: React, Node.js, FastAPI, Groq LLaMA
+- GitHub: https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education
 
 ### 5. PrepSense AI — Adaptive AI Interview Coach
 Real-time adaptive questions (scale to your score), smart follow-up probes, confidence tracker, IRI dashboard, teacher-level explanations.
 - Tech: React, Flask, Groq API, JWT
 - GitHub: https://github.com/dharani25007-code/prepsense-ai
 
-### 6. RAGMind — Self-Healing RAG Study Assistant
-Auto-corrects retrieval errors in real time. Answers questions from uploaded study files.
-- Tech: React, Node.js, FastAPI, Groq LLaMA
-- GitHub: https://github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education
+### 6. DevMind — AI Developer Learning Platform
+3 tools: SQLens (English→SQL), GitNarrate (repo→podcast audio), DSAVisualizer (60+ algorithms animated)
+- Tech: React, Vite, Flask, Groq API, SQLite
+- GitHub: https://github.com/dharani25007-code/DevMind-
 
-### 7. Echo Snake — Ghost-Trail Snake Game
-Classic Snake twist: your ghost follows your exact path with a 5-second delay. Don't collide with your own past!
-- Tech: Pure HTML5 Canvas + Vanilla JS
-- GitHub: https://github.com/dharani25007-code/echo-snake. · Live: https://dharani25007-code.github.io/echo-snake./
+### 7. TOOLZEN — 50+ Browser Utility Tools
+QR designer, file converters, image tools, JSON formatter, password generator, Claude AI assistant.
+100% client-side — zero backend, zero signup. Installable PWA with offline mode.
+- GitHub: https://github.com/dharani25007-code/toolzen · Live: https://dharani25007-code.github.io/toolzen/
 
 ## CERTIFICATIONS
 1. AI Internship Certificate — CodSoft (May Batch C2 2026) — 5 AI projects completed
@@ -3712,8 +4104,10 @@ Classic Snake twist: your ghost follows your exact path with a 5-second delay. D
           reply = "DigitVerse is Dharani's CNN digit recognizer from Codec Technologies! 🔢 A CNN trained on MNIST 60K images achieves ~99% accuracy. Draw a digit on the canvas (mouse or finger), get top-3 predictions with confidence bars, and Groq AI explains the prediction in plain English. Built with Python + Flask + PyTorch 2.3 + React.";
         } else if (q.includes('ragmind') || q.includes('rag') || q.includes('study') || q.includes('self-heal')) {
           reply = "RAGMind is Dharani's most technically advanced project — a self-healing RAG pipeline for education! 🧠 It auto-corrects retrieval errors and answers questions from uploaded study files. Built with React, Node.js, FastAPI, and Groq LLaMA. GitHub: github.com/dharani25007-code/RAGMind-Self-Healing-RAG-Platform-for-Education";
-        } else if (q.includes('echo') || q.includes('snake') || q.includes('game')) {
-          reply = "Echo Snake is Dharani's creative game — a twist on classic Snake where your ghost follows your exact path with a 5-second delay. Don't collide with your own past! 🐍 Pure HTML5 Canvas & vanilla JS. Play it live: dharani25007-code.github.io/echo-snake./";
+        } else if (q.includes('skillsync') || q.includes('skill sync') || q.includes('proctor') || q.includes('candidate')) {
+          reply = "SkillSync is Dharani's 5-signal AI candidate ranking & proctored verification platform built for Track 1 of the INDIA RUNS Hackathon! ⚡ It streams 100K candidate profiles in <5MB RAM with 0% honeypot rate and Groq + OpenRouter fallback exams. Stack: React, FastAPI, PostgreSQL & JWT. Live: skillsync-iota-roan.vercel.app";
+        } else if (q.includes('zyro') || q.includes('android') || q.includes('launcher') || q.includes('widget') || q.includes('gitstreak')) {
+          reply = "Zyro is Dharani's futuristic Android app — unifying a 0ms Gyro-Orbital radial launcher (1–24 nodes), live 1:1 notification-tab badge HUD, and an 880×480 holographic GitHub companion widget with 11 3D companions & 15-min autonomous sync! 🚀 Built with Kotlin & Android SDK. Repo: github.com/dharani25007-code/Zyro";
         } else if (q.includes('codsoft') || (q.includes('internship') && !q.includes('codec')) || q.includes('cодсофт')) {
           reply = "Dharani completed the CodSoft AI Internship (May Batch C2 2026)! 🎯 He built 5 projects: MoodBot (emotional resonance chatbot), Tic-Tac-Toe AI (Groq LLaMA3 + Minimax), Image Captioning, UniRec (recommendation engine across 8 categories), and Face Detection. All go way beyond the basic requirements. Repo: github.com/dharani25007-code/CODSOFT";
         } else if (q.includes('codec')) {
@@ -3733,7 +4127,7 @@ Classic Snake twist: your ghost follows your exact path with a 5-second delay. D
         } else if (q.includes('skill') || q.includes('tech') || q.includes('stack')) {
           reply = "Dharani's stack: Python, JavaScript, TypeScript, React, Node.js, Flask, FastAPI, SocketIO, SQLite. For AI/ML: LLMs, RAG, 5-method NLP (VADER+TextBlob+Naive Bayes+SVM+Groq), CNN/PyTorch, OpenCV, Minimax+Alpha-Beta, Prompt Engineering, OpenRouter, Groq API. Specialises in Tanglish AI, Indian-language NLP, and full-stack AI apps.";
         } else if (q.includes('project') || q.includes('built') || q.includes('made')) {
-          reply = "Dharani has built 7 open-source projects: (1) CodeBuddy ⭐ — world's first Tanglish AI, (2) DevMind — AI dev learning platform, (3) TOOLZEN — 50+ browser tools, (4) Student ERP — desktop management, (5) PrepSense AI — adaptive interview coach, (6) RAGMind — self-healing RAG, (7) Echo Snake — ghost-trail game. All at github.com/dharani25007-code!";
+          reply = "Dharani has built 7 open-source projects: (1) CodeBuddy ⭐ — world's first Tanglish AI, (2) Zyro — Android gyro-orbital launcher & holographic GitHub widget, (3) SkillSync — 5-signal AI candidate ranking & proctored exam platform, (4) RAGMind — self-healing RAG, (5) PrepSense AI — adaptive interview coach, (6) DevMind — AI dev learning platform, (7) TOOLZEN — 50+ browser tools. All at github.com/dharani25007-code!";
         } else if (q.includes('avail') || q.includes('hire') || q.includes('work') || q.includes('job') || q.includes('opportun')) {
           reply = "Yes! Dharani is actively available for internship right now and can start immediately. 2 completed internships, 7 projects shipped, full AI stack — he's ready to contribute from day one. Reach him at dharani25007@gmail.com. He replies fast!";
         } else if (q.includes('who') || q.includes('about') || q.includes('dharani') || q.includes('tell me')) {
@@ -3830,6 +4224,619 @@ Classic Snake twist: your ghost follows your exact path with a 5-second delay. D
         msg.style.color = '#ff6464';
       }
     }
+
+    /* ─── LIVE GITHUB ACTIVITY GRAPH ─────────────────────────────────────────── */
+    (function initGitHubActivity() {
+      const USERNAME = 'dharani25007-code';
+      const CACHE_KEY = 'gh_activity_cache_v1_' + USERNAME;
+      const CACHE_TTL_MS = 30 * 60 * 1000;
+      const LEVEL_COLORS = [
+        'rgba(255,255,255,0.04)',
+        '#064e3b',
+        '#059669',
+        '#10b981',
+        '#34d399'
+      ];
+
+      const stage = document.getElementById('gh-stage');
+      const tooltip = document.getElementById('gh-tooltip');
+      const footNote = document.getElementById('gh-foot-note');
+      const legend = document.getElementById('gh-legend');
+      const liveBadge = document.getElementById('gh-live-badge');
+      const liveText = document.getElementById('gh-live-text');
+      const repoLabel = document.getElementById('gh-repo-label');
+      const statTotal = document.getElementById('gh-stat-total');
+      const statActive = document.getElementById('gh-stat-active');
+      const statStreak = document.getElementById('gh-stat-streak');
+      const statPeak = document.getElementById('gh-stat-peak');
+      const tabs = document.querySelectorAll('.gh-tab');
+
+      if (!stage || !tooltip) return;
+
+      let state = {
+        view: '30d',
+        contributions: null,
+        total: 0,
+        publicRepos: null,
+        mode: 'loading' // 'live' | 'cached' | 'fallback' | 'error'
+      };
+
+      function readCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed?.contributions) || !parsed.contributions.length) return null;
+          return parsed;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCache(payload) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Ignore storage quota or private-mode restrictions
+        }
+      }
+
+      function fmtDateUTC(dateStr, opts) {
+        const d = new Date(dateStr + 'T00:00:00Z');
+        if (Number.isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, opts));
+      }
+
+      function setStatus(mode, label) {
+        state.mode = mode;
+        liveBadge.classList.remove('is-cached', 'is-fallback');
+        if (mode === 'cached') liveBadge.classList.add('is-cached');
+        if (mode === 'fallback' || mode === 'error') liveBadge.classList.add('is-fallback');
+        liveText.textContent = label;
+      }
+
+      function computeStats(days, reportedTotal) {
+        let activeDays = 0;
+        let sum = 0;
+        let peak = days[0];
+        let longestStreak = 0;
+        let running = 0;
+
+        for (let i = 0; i < days.length; i++) {
+          const d = days[i];
+          const c = Number(d.count) || 0;
+          sum += c;
+          if (c > 0) {
+            activeDays++;
+            running++;
+            if (running > longestStreak) longestStreak = running;
+          } else {
+            running = 0;
+          }
+          if (!peak || c > peak.count) peak = d;
+        }
+
+        // Current streak: allow today's trailing 0 before UTC midnight
+        let currentStreak = 0;
+        for (let i = days.length - 1; i >= 0; i--) {
+          const c = Number(days[i].count) || 0;
+          if (i === days.length - 1 && c === 0) continue;
+          if (c > 0) currentStreak++;
+          else break;
+        }
+
+        const total = typeof reportedTotal === 'number' ? reportedTotal : sum;
+        return { total, activeDays, currentStreak, longestStreak, peak };
+      }
+
+      function renderStats(days, reportedTotal) {
+        const s = computeStats(days, reportedTotal);
+        statTotal.textContent = s.total.toLocaleString('en-US');
+
+        statActive.innerHTML = '';
+        statActive.append(document.createTextNode(String(s.activeDays)));
+        const activeSub = document.createElement('span');
+        activeSub.className = 'gh-stat-sub';
+        activeSub.textContent = `/ ${days.length}d`;
+        statActive.appendChild(activeSub);
+
+        statStreak.innerHTML = '';
+        statStreak.append(document.createTextNode(`${s.currentStreak}d`));
+        const streakSub = document.createElement('span');
+        streakSub.className = 'gh-stat-sub';
+        streakSub.textContent = `best ${s.longestStreak}d`;
+        statStreak.appendChild(streakSub);
+
+        statPeak.innerHTML = '';
+        statPeak.append(document.createTextNode(String(s.peak ? s.peak.count : 0)));
+        if (s.peak && s.peak.date) {
+          const peakSub = document.createElement('span');
+          peakSub.className = 'gh-stat-sub';
+          peakSub.textContent = fmtDateUTC(s.peak.date, { month: 'short', day: 'numeric' });
+          statPeak.appendChild(peakSub);
+        }
+      }
+
+      function hideTooltip() {
+        tooltip.hidden = true;
+      }
+
+      function showTooltip(clientX, clientY, anchorX, anchorY, day, belowOffset) {
+        const count = Number(day.count) || 0;
+        const unit = count === 1 ? 'contribution' : 'contributions';
+        const fullDate = fmtDateUTC(day.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
+        tooltip.innerHTML = '';
+        const strong = document.createElement('strong');
+        strong.textContent = `${count} ${unit}`;
+        const sub = document.createElement('span');
+        sub.textContent = fullDate;
+        tooltip.appendChild(strong);
+        tooltip.appendChild(sub);
+        tooltip.hidden = false;
+
+        const stageRect = stage.getBoundingClientRect();
+        const x = (anchorX !== null ? anchorX : clientX - stageRect.left);
+        const y = (anchorY !== null ? anchorY : clientY - stageRect.top);
+        const ttW = tooltip.offsetWidth || 140;
+        const minX = ttW / 2 + 10;
+        const maxX = Math.max(minX, stageRect.width - ttW / 2 - 10);
+        const clampedX = Math.min(maxX, Math.max(minX, x));
+
+        tooltip.style.left = clampedX + 'px';
+        if (y < 68) {
+          tooltip.style.transform = 'translate(-50%, 0)';
+          tooltip.style.top = (y + (belowOffset || 16)) + 'px';
+        } else {
+          tooltip.style.transform = 'translate(-50%, -100%)';
+          tooltip.style.top = (y - 12) + 'px';
+        }
+      }
+
+      // Fritsch-Carlson monotone cubic spline so the curve never dips below baseline
+      function buildMonotonePath(pts, baseY, padT) {
+        const n = pts.length;
+        if (n === 0) return { line: '', area: '' };
+        if (n === 1) {
+          const p = `M ${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
+          return { line: p, area: `${p} L ${pts[0].x.toFixed(2)},${baseY.toFixed(2)} Z` };
+        }
+
+        const dx = new Array(n - 1);
+        const dy = new Array(n - 1);
+        const slopes = new Array(n - 1);
+        for (let i = 0; i < n - 1; i++) {
+          dx[i] = pts[i + 1].x - pts[i].x || 1;
+          dy[i] = pts[i + 1].y - pts[i].y;
+          slopes[i] = dy[i] / dx[i];
+        }
+
+        const tangents = new Array(n);
+        tangents[0] = slopes[0];
+        tangents[n - 1] = slopes[n - 2];
+        for (let i = 1; i < n - 1; i++) {
+          if (slopes[i - 1] * slopes[i] <= 0) {
+            tangents[i] = 0;
+          } else {
+            const w1 = 2 * dx[i] + dx[i - 1];
+            const w2 = dx[i] + 2 * dx[i - 1];
+            tangents[i] = (w1 + w2) / (w1 / slopes[i - 1] + w2 / slopes[i]);
+          }
+        }
+
+        const clampY = v => Math.min(baseY, Math.max(padT, v));
+        let line = `M ${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
+        for (let i = 0; i < n - 1; i++) {
+          const h = dx[i] / 3;
+          const cp1x = pts[i].x + h;
+          const cp1y = clampY(pts[i].y + tangents[i] * h);
+          const cp2x = pts[i + 1].x - h;
+          const cp2y = clampY(pts[i + 1].y - tangents[i + 1] * h);
+          line += ` C ${cp1x.toFixed(2)},${cp1y.toFixed(2)} ${cp2x.toFixed(2)},${cp2y.toFixed(2)} ${pts[i + 1].x.toFixed(2)},${pts[i + 1].y.toFixed(2)}`;
+        }
+        const area = `${line} L ${pts[n - 1].x.toFixed(2)},${baseY.toFixed(2)} L ${pts[0].x.toFixed(2)},${baseY.toFixed(2)} Z`;
+        return { line, area };
+      }
+
+      function clearStageKeepTooltip() {
+        Array.from(stage.children).forEach(ch => {
+          if (ch !== tooltip) ch.remove();
+        });
+        hideTooltip();
+      }
+
+      function renderLineChart(slice, windowDays) {
+        clearStageKeepTooltip();
+        legend.hidden = true;
+
+        const windowTotal = slice.reduce((acc, d) => acc + (Number(d.count) || 0), 0);
+        footNote.textContent = `${USERNAME} · Last ${windowDays} days · ${windowTotal.toLocaleString('en-US')} contributions`;
+
+        const stageW = stage.clientWidth || 1000;
+        const W = Math.max(340, Math.min(1140, Math.round(stageW - 44)));
+        const H = W < 540 ? 200 : 225;
+        const padL = W < 540 ? 34 : 42;
+        const padR = 14;
+        const padT = 18;
+        const padB = 30;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const baseY = padT + plotH;
+
+        const rawMax = Math.max(4, ...slice.map(d => Number(d.count) || 0));
+        const yStep = Math.max(1, Math.ceil(rawMax / 4));
+        const niceMax = yStep * 4;
+
+        const pts = slice.map((d, i) => {
+          const x = padL + (slice.length > 1 ? (i / (slice.length - 1)) * plotW : plotW / 2);
+          const y = baseY - ((Number(d.count) || 0) / niceMax) * plotH;
+          return { x, y, d };
+        });
+
+        const { line, area } = buildMonotonePath(pts, baseY, padT);
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', `GitHub contributions over the last ${windowDays} days`);
+
+        const gradId = 'ghAreaGrad_' + windowDays;
+        const glowId = 'ghLineGlow_' + windowDays;
+        let defs = `
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+              <stop offset="75%" stop-color="#10b981" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+            </linearGradient>
+            <filter id="${glowId}" x="-10%" y="-20%" width="120%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#10b981" flood-opacity="0.45" />
+            </filter>
+          </defs>
+        `;
+
+        // Horizontal grid & Y ticks
+        let gridMarkup = '';
+        for (let t = 0; t <= 4; t++) {
+          const val = t * yStep;
+          const gy = (baseY - (val / niceMax) * plotH).toFixed(2);
+          gridMarkup += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="rgba(255,255,255,${t === 0 ? 0.12 : 0.05})" ${t > 0 ? 'stroke-dasharray="3 4"' : ''} />`;
+          gridMarkup += `<text x="${padL - 8}" y="${Number(gy) + 3}" text-anchor="end" fill="rgba(243,244,246,0.4)" font-family="Fira Code, monospace" font-size="10">${val}</text>`;
+        }
+
+        // X axis ticks
+        const tickCount = W < 540 ? 4 : 6;
+        let xTickMarkup = '';
+        for (let k = 0; k < tickCount; k++) {
+          const idx = Math.min(slice.length - 1, Math.round((k / (tickCount - 1)) * (slice.length - 1)));
+          const pt = pts[idx];
+          const anchor = k === 0 ? 'start' : (k === tickCount - 1 ? 'end' : 'middle');
+          const lbl = fmtDateUTC(pt.d.date, { month: 'short', day: 'numeric' });
+          xTickMarkup += `<text x="${pt.x.toFixed(2)}" y="${H - 8}" text-anchor="${anchor}" fill="rgba(243,244,246,0.42)" font-family="Fira Code, monospace" font-size="10">${lbl}</text>`;
+        }
+
+        // Data points (always show on 30d; subtle dots on peaks/every point on 90d)
+        const dotR = windowDays <= 30 ? 3 : 1.9;
+        let dotsMarkup = '';
+        pts.forEach((pt, idx) => {
+          const active = (Number(pt.d.count) || 0) > 0;
+          if (windowDays <= 30 || active) {
+            dotsMarkup += `<circle data-pt="${idx}" cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(2)}" r="${dotR}" fill="${active ? '#f3f4f6' : 'rgba(243,244,246,0.35)'}" stroke="#10b981" stroke-width="${windowDays <= 30 ? 1.6 : 1.1}" />`;
+          }
+        });
+
+        svg.innerHTML = `
+          ${defs}
+          ${gridMarkup}
+          ${xTickMarkup}
+          <path d="${area}" fill="url(#${gradId})" />
+          <path d="${line}" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#${glowId})" />
+          <line id="gh-crosshair" x1="0" y1="${padT}" x2="0" y2="${baseY}" stroke="rgba(16,185,129,0.45)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+          ${dotsMarkup}
+          <circle id="gh-active-halo" cx="0" cy="0" r="8" fill="rgba(16,185,129,0.22)" opacity="0" />
+          <circle id="gh-active-dot" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#10b981" stroke-width="2.2" opacity="0" />
+          <rect id="gh-hit" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" />
+        `;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'gh-svg-wrap';
+        wrap.appendChild(svg);
+        stage.insertBefore(wrap, tooltip);
+
+        const hit = svg.getElementById('gh-hit');
+        const crosshair = svg.getElementById('gh-crosshair');
+        const activeHalo = svg.getElementById('gh-active-halo');
+        const activeDot = svg.getElementById('gh-active-dot');
+
+        function onPointer(e) {
+          const svgRect = svg.getBoundingClientRect();
+          const stageRect = stage.getBoundingClientRect();
+          if (!svgRect.width) return;
+          const normX = ((e.clientX - svgRect.left) / svgRect.width) * W;
+          const t = Math.max(0, Math.min(1, (normX - padL) / (plotW || 1)));
+          const idx = Math.round(t * (pts.length - 1));
+          const pt = pts[idx];
+          if (!pt) return;
+
+          crosshair.setAttribute('x1', pt.x.toFixed(2));
+          crosshair.setAttribute('x2', pt.x.toFixed(2));
+          crosshair.setAttribute('opacity', '1');
+          activeHalo.setAttribute('cx', pt.x.toFixed(2));
+          activeHalo.setAttribute('cy', pt.y.toFixed(2));
+          activeHalo.setAttribute('opacity', '1');
+          activeDot.setAttribute('cx', pt.x.toFixed(2));
+          activeDot.setAttribute('cy', pt.y.toFixed(2));
+          activeDot.setAttribute('opacity', '1');
+
+          const anchorX = (svgRect.left - stageRect.left) + (pt.x / W) * svgRect.width;
+          const anchorY = (svgRect.top - stageRect.top) + (pt.y / H) * svgRect.height;
+          showTooltip(e.clientX, e.clientY, anchorX, anchorY, pt.d);
+        }
+
+        function onLeave() {
+          crosshair.setAttribute('opacity', '0');
+          activeHalo.setAttribute('opacity', '0');
+          activeDot.setAttribute('opacity', '0');
+          hideTooltip();
+        }
+
+        hit.addEventListener('pointermove', onPointer);
+        hit.addEventListener('pointerdown', onPointer);
+        hit.addEventListener('pointerleave', onLeave);
+      }
+
+      function renderCalendar(days) {
+        clearStageKeepTooltip();
+        legend.hidden = false;
+
+        const yearTotal = typeof state.total === 'number' && state.total > 0
+          ? state.total
+          : days.reduce((acc, d) => acc + (Number(d.count) || 0), 0);
+        footNote.textContent = `${USERNAME} · ${yearTotal.toLocaleString('en-US')} contributions in the last year`;
+
+        // Align first column to Sunday
+        const firstDay = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
+        const padded = new Array(firstDay).fill(null).concat(days);
+        const weeks = [];
+        for (let i = 0; i < padded.length; i += 7) {
+          weeks.push(padded.slice(i, i + 7));
+        }
+
+        const cell = 13;
+        const gap = 4;
+        const step = cell + gap;
+        const leftPad = 34;
+        const topPad = 24;
+        const W = leftPad + weeks.length * step + 6;
+        const H = topPad + 7 * step + 6;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'GitHub contribution heatmap for the last year');
+
+        let markup = '';
+        const weekdayLabels = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
+        Object.keys(weekdayLabels).forEach(r => {
+          const y = topPad + Number(r) * step + 10;
+          markup += `<text x="0" y="${y}" fill="rgba(243,244,246,0.38)" font-family="Fira Code, monospace" font-size="9">${weekdayLabels[r]}</text>`;
+        });
+
+        let lastMonth = -1;
+        let lastMonthX = -999;
+        let cellIdx = 0;
+        const dayByIdx = [];
+
+        weeks.forEach((wk, col) => {
+          const x = leftPad + col * step;
+          // Month label when a week contains day <= 7 of a new month
+          for (let r = 0; r < wk.length; r++) {
+            const item = wk[r];
+            if (!item) continue;
+            const dt = new Date(item.date + 'T00:00:00Z');
+            const m = dt.getUTCMonth();
+            if (m !== lastMonth && dt.getUTCDate() <= 7) {
+              if (x - lastMonthX >= 32) {
+                const mLbl = dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+                markup += `<text x="${x}" y="13" fill="rgba(243,244,246,0.45)" font-family="Fira Code, monospace" font-size="9">${mLbl}</text>`;
+                lastMonthX = x;
+              }
+              lastMonth = m;
+              break;
+            }
+          }
+
+          for (let row = 0; row < 7; row++) {
+            const item = wk[row];
+            if (!item) continue;
+            const y = topPad + row * step;
+            const lvl = Math.max(0, Math.min(4, Number(item.level) || 0));
+            const fill = LEVEL_COLORS[lvl];
+            const stroke = lvl === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(16,185,129,0.22)';
+            dayByIdx[cellIdx] = item;
+            markup += `<rect data-cidx="${cellIdx}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1" />`;
+            cellIdx++;
+          }
+        });
+
+        svg.innerHTML = markup;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'gh-svg-wrap is-scroll';
+        wrap.appendChild(svg);
+        stage.insertBefore(wrap, tooltip);
+
+        let activeCell = null;
+        function activateCell(target, e) {
+          const cidx = target.getAttribute('data-cidx');
+          const day = dayByIdx[Number(cidx)];
+          if (!day) return;
+          if (activeCell && activeCell !== target) {
+            activeCell.style.outline = '';
+          }
+          activeCell = target;
+          target.style.outline = '1.5px solid #f3f4f6';
+
+          const stageRect = stage.getBoundingClientRect();
+          const cellRect = target.getBoundingClientRect();
+          const anchorX = (cellRect.left - stageRect.left) + cellRect.width / 2;
+          const anchorY = cellRect.top - stageRect.top;
+          showTooltip(e.clientX, e.clientY, anchorX, anchorY, day, cellRect.height + 10);
+        }
+
+        svg.addEventListener('pointerover', e => {
+          const rect = e.target.closest('rect[data-cidx]');
+          if (rect) activateCell(rect, e);
+        });
+        svg.addEventListener('pointerdown', e => {
+          const rect = e.target.closest('rect[data-cidx]');
+          if (rect) activateCell(rect, e);
+        });
+        svg.addEventListener('pointerleave', () => {
+          if (activeCell) {
+            activeCell.style.outline = '';
+            activeCell = null;
+          }
+          hideTooltip();
+        });
+        wrap.addEventListener('scroll', hideTooltip, { passive: true });
+      }
+
+      function renderCurrentView() {
+        if (!state.contributions || !state.contributions.length) return;
+        renderStats(state.contributions, state.total);
+        if (state.view === '30d') {
+          renderLineChart(state.contributions.slice(-30), 30);
+        } else if (state.view === '90d') {
+          renderLineChart(state.contributions.slice(-90), 90);
+        } else {
+          renderCalendar(state.contributions);
+        }
+      }
+
+      function renderFallbackChart() {
+        clearStageKeepTooltip();
+        setStatus('fallback', 'FALLBACK');
+        legend.hidden = true;
+        footNote.textContent = `${USERNAME} · Live fallback chart via ghchart`;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'gh-svg-wrap is-scroll';
+        const img = document.createElement('img');
+        img.className = 'gh-fallback-img';
+        img.alt = 'GitHub Contributions Graph for ' + USERNAME;
+        img.src = `https://ghchart.rshah.org/10b981/${USERNAME}`;
+        img.onerror = () => {
+          clearStageKeepTooltip();
+          setStatus('error', 'OFFLINE');
+          footNote.textContent = `${USERNAME} · GitHub data temporarily unavailable`;
+          const box = document.createElement('div');
+          box.className = 'gh-error-box';
+          const msg = document.createElement('div');
+          msg.textContent = '// unable to load GitHub contribution data right now';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gh-retry-btn';
+          btn.textContent = 'Retry Sync';
+          btn.addEventListener('click', () => loadGitHubData(true));
+          box.appendChild(msg);
+          box.appendChild(btn);
+          stage.insertBefore(box, tooltip);
+        };
+        wrap.appendChild(img);
+        stage.insertBefore(wrap, tooltip);
+      }
+
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function loadGitHubData(forceRefresh) {
+        const cached = readCache();
+        if (cached && !forceRefresh) {
+          state.contributions = cached.contributions;
+          state.total = cached.total;
+          if (typeof cached.publicRepos === 'number') {
+            state.publicRepos = cached.publicRepos;
+            repoLabel.textContent = `@${USERNAME} · ${cached.publicRepos} repos`;
+          }
+          renderCurrentView();
+          const fresh = (Date.now() - (cached.ts || 0)) < CACHE_TTL_MS;
+          if (fresh) {
+            setStatus('live', 'LIVE');
+            return;
+          }
+          setStatus('cached', 'SYNCING');
+        } else {
+          setStatus('live', 'SYNCING');
+        }
+
+        const [contribRes, userRes] = await Promise.allSettled([
+          fetchWithTimeout(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`, 8000),
+          fetchWithTimeout(`https://api.github.com/users/${USERNAME}`, 8000)
+        ]);
+
+        let updatedRepos = state.publicRepos;
+        if (userRes.status === 'fulfilled' && typeof userRes.value?.public_repos === 'number') {
+          updatedRepos = userRes.value.public_repos;
+          state.publicRepos = updatedRepos;
+          repoLabel.textContent = `@${USERNAME} · ${updatedRepos} repos`;
+        }
+
+        if (
+          contribRes.status === 'fulfilled' &&
+          Array.isArray(contribRes.value?.contributions) &&
+          contribRes.value.contributions.length > 0
+        ) {
+          state.contributions = contribRes.value.contributions;
+          state.total = contribRes.value.total?.lastYear;
+          writeCache({
+            ts: Date.now(),
+            contributions: state.contributions,
+            total: state.total,
+            publicRepos: updatedRepos
+          });
+          setStatus('live', 'LIVE');
+          renderCurrentView();
+        } else if (state.contributions) {
+          setStatus('cached', 'CACHED');
+        } else {
+          renderFallbackChart();
+        }
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const nextView = tab.getAttribute('data-gh-view');
+          if (!nextView || nextView === state.view) return;
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          state.view = nextView;
+          renderCurrentView();
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (!state.contributions || state.view === 'year') return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderCurrentView, 150);
+      });
+
+      loadGitHubData(false);
+    })();
   </script>
 </body>
 
