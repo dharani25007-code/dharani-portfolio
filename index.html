@@ -943,7 +943,6 @@
     .cert-card::before,
     .focus-console::before,
     .spec-grid::before,
-    .chat-brief-card::before,
     .contact-rows::before,
     .cmd-dialog::before {
       content: "";
@@ -970,7 +969,6 @@
     .cert-card.on::before,
     .rv.on .focus-console::before,
     .rv.on .spec-grid::before,
-    .rv.on .chat-brief-card::before,
     .rv.on .contact-rows::before {
       transform: scaleX(0.36);
       opacity: 0.52;
@@ -986,7 +984,6 @@
     .cert-card:hover::before,
     .focus-console:hover::before,
     .spec-grid:hover::before,
-    .chat-brief-card:hover::before,
     .contact-rows:hover::before,
     .modal-backdrop.is-open .cmd-dialog::before {
       transform: scaleX(1);
@@ -1475,7 +1472,6 @@
 
     .rv.on .spec-grid,
     .rv.on .focus-console,
-    .rv.on .chat-brief-card,
     .rv.on .contact-rows {
       animation: hud-lock-flash 0.9s var(--ease-out) var(--rv-d, 0ms) 1;
     }
@@ -1676,16 +1672,15 @@
     .proj.is-filtered-in .ptag,
     .proj.on .star-metric,
     .exp-row.on .exp-task,
-    .rv.on .chat-brief-row,
     .rv.on .ct-row {
       animation: hud-item-in 0.4s var(--ease-out) var(--hud-d, 60ms) both;
     }
 
-    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .chat-brief-row, .ct-row):nth-child(1) { --hud-d: 50ms; }
-    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .chat-brief-row, .ct-row):nth-child(2) { --hud-d: 95ms; }
-    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .chat-brief-row, .ct-row):nth-child(3) { --hud-d: 140ms; }
-    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .chat-brief-row, .ct-row):nth-child(4) { --hud-d: 185ms; }
-    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .chat-brief-row, .ct-row):nth-child(5) { --hud-d: 230ms; }
+    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .ct-row):nth-child(1) { --hud-d: 50ms; }
+    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .ct-row):nth-child(2) { --hud-d: 95ms; }
+    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .ct-row):nth-child(3) { --hud-d: 140ms; }
+    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .ct-row):nth-child(4) { --hud-d: 185ms; }
+    :is(.core-m, .spec-cell, .gh-stat, .sk-pill, .ptag, .star-metric, .exp-task, .ct-row):nth-child(5) { --hud-d: 230ms; }
     :is(.sk-pill, .ptag):nth-child(6) { --hud-d: 275ms; }
     :is(.sk-pill, .ptag):nth-child(7) { --hud-d: 320ms; }
     :is(.sk-pill, .ptag):nth-child(8) { --hud-d: 365ms; }
@@ -2825,11 +2820,11 @@
       line-height: 1.55;
     }
 
-    /* ═══ AI CONSOLE & BRIEFING BRIEF POD ══════════════════════════════════════ */
+    /* ═══ AI CONSOLE ═══════════════════════════════════════════════════════════ */
     .chat-layout {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 36px;
+      grid-template-columns: 1fr;
+      gap: 24px;
       align-items: stretch;
     }
 
@@ -2842,46 +2837,6 @@
     .chat-layout > .bezel-outer {
       flex: 1;
     }
-
-    .chat-brief-card {
-      position: relative;
-      height: 100%;
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      background-color: var(--bg-elev);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background-position 0.38s var(--ease-out);
-    }
-
-    .chat-brief-card:hover {
-      border-color: rgba(45, 226, 166, 0.28);
-      box-shadow: 0 12px 30px rgba(2, 4, 9, 0.42);
-    }
-
-    .chat-brief-row {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      transition: background 0.22s, padding-left 0.22s var(--ease-out);
-    }
-
-    .chat-brief-row:hover {
-      background: rgba(45, 226, 166, 0.035);
-      padding-left: 22px;
-    }
-
-    .chat-brief-row:last-child { border-bottom: none; }
-    .chat-brief-k { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; }
-    .chat-brief-v { color: var(--ink); text-align: right; }
-    .chat-brief-v.is-accent { color: var(--accent); }
 
     .chatbox {
       flex: 1;
@@ -3750,7 +3705,7 @@
       .rv, .sec-laser, .dossier-list li,
       .core-pod.on .core-m, .rv.on .spec-cell, .bezel-outer.on .gh-stat,
       .bento-card.on .sk-pill, .proj.on .ptag, .proj.is-filtered-in .ptag,
-      .proj.on .star-metric, .exp-row.on .exp-task, .rv.on .chat-brief-row, .rv.on .ct-row {
+      .proj.on .star-metric, .exp-row.on .exp-task, .rv.on .ct-row {
         opacity: 1;
         transform: none;
         filter: none;
@@ -3758,7 +3713,7 @@
         animation: none;
       }
       .orbital-frame, .core-pod.on, .bezel-outer.on, .bento-card.on, .proj.on, .exp-row.on, .cert-card.on,
-      .rv.on .spec-grid, .rv.on .focus-console, .rv.on .chat-brief-card, .rv.on .contact-rows,
+      .rv.on .spec-grid, .rv.on .focus-console, .rv.on .contact-rows,
       .intro-ring-cw, .intro-ring-ccw,
       .scroll-cue-arrow, .dossier-wave span, .cm-typing span, #warp-beam.is-warping,
       .sec-horizon.on .sec-laser::after { animation: none; }
@@ -3784,7 +3739,7 @@
       .proj.proj-star { grid-template-columns: 1fr; }
       .cert-grid { grid-template-columns: repeat(2, 1fr); }
       .chat-layout, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
-      .chat-brief-card, .contact-rows { height: auto; }
+      .contact-rows { height: auto; }
       .exp-row { grid-template-columns: 1fr; }
       .exp-rail { border-right: none; border-bottom: 1px solid var(--line); }
     }
@@ -4747,42 +4702,17 @@
         <div class="sec-horizon rv">
           <span class="sec-code">06 // Portfolio Q&amp;A</span>
           <span class="sec-laser" aria-hidden="true"></span>
-          <span class="sec-coords">Groq LLaMA-3.3-70B</span>
         </div>
 
         <div class="sec-head-stack rv" style="--rv-d:60ms">
           <h2 class="sec-h2">Ask About My Work</h2>
-          <p class="sec-sub">
-            Ask questions about Zanaks AI, Zyro, SkillSync, internships, or availability using Groq LLaMA-3.3-70B.
-          </p>
         </div>
 
         <div class="chat-layout">
-          <div class="rv" data-rv="left" style="--rv-d:80ms">
-            <div class="chat-brief-card">
-              <div class="chat-brief-row">
-                <span class="chat-brief-k">Model Runtime</span>
-                <span class="chat-brief-v is-accent">LLaMA-3.3-70B Versatile</span>
-              </div>
-              <div class="chat-brief-row">
-                <span class="chat-brief-k">Context Scope</span>
-                <span class="chat-brief-v">07 Projects · 06 Certs</span>
-              </div>
-              <div class="chat-brief-row">
-                <span class="chat-brief-k">Primary Projects</span>
-                <span class="chat-brief-v">Zanaks AI · Zyro · SkillSync</span>
-              </div>
-              <div class="chat-brief-row">
-                <span class="chat-brief-k">Offline Behavior</span>
-                <span class="chat-brief-v is-accent">Local Keyword Fallback</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bezel-outer spotlight-card rv" data-rv="right" style="--rv-d:120ms">
+          <div class="bezel-outer spotlight-card rv" data-rv="up" style="--rv-d:100ms">
             <div class="bezel-inner chatbox">
               <div class="chatbox-bar">
-                <span class="chatbox-title">Portfolio Assistant // LLaMA-3.3-70B</span>
+                <span class="chatbox-title">Portfolio Assistant</span>
                 <span class="chatbox-status">ONLINE</span>
               </div>
               <div class="chat-body" id="cbody">
