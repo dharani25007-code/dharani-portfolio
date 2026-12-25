@@ -6817,4 +6817,90 @@
             heroLastEl.textContent = LAST_TARGET;
             heroCipherRunning = false;
             heroCipherLastAt = performance.now();
-      
+            return;
+          }
+          renderCipherWave(heroFirstEl, FIRST_TARGET, Math.min(1, p * 1.15), frame);
+          renderCipherWave(heroLastEl, LAST_TARGET, Math.max(0, (p - 0.14) / 0.86), frame + 5);
+          requestAnimationFrame(stepHeroCipher);
+        }
+        requestAnimationFrame(stepHeroCipher);
+      }
+
+      if (heroH1El) {
+        heroH1El.addEventListener('pointerenter', e => {
+          if (e.pointerType !== 'mouse') return;
+          if (performance.now() - heroCipherLastAt < 1400) return;
+          runHeroNameDecode(760);
+        });
+      }
+
+      function dismissIntro() {
+        if (finished) return;
+        finished = true;
+        if (iRaf) cancelAnimationFrame(iRaf);
+        if (firstEl) firstEl.textContent = FIRST_TARGET;
+        if (lastEl) lastEl.textContent = LAST_TARGET;
+        if (pctEl) pctEl.textContent = '100%';
+        if (phaseEl) phaseEl.textContent = 'Portfolio Ready';
+        curtain.classList.add('is-leaving');
+        setTimeout(() => {
+          document.body.classList.remove('is-intro-active');
+          document.body.classList.add('is-intro-revealed');
+          runHeroNameDecode(820);
+        }, 100);
+        setTimeout(() => {
+          curtain.hidden = true;
+        }, 500);
+        setTimeout(() => {
+          document.body.classList.remove('is-intro-revealed');
+        }, 1080);
+      }
+
+      function tickIntro(now) {
+        if (finished) return;
+        const elapsed = Math.max(0, now - start);
+        const cipherP = Math.min(1, elapsed / CIPHER_MS);
+        const tickFrame = Math.floor(elapsed / 38);
+        renderCipherWave(firstEl, FIRST_TARGET, Math.min(1, cipherP * 1.12), tickFrame);
+        renderCipherWave(lastEl, LAST_TARGET, Math.max(0, (cipherP - 0.16) / 0.84), tickFrame + 5);
+
+        const p = Math.min(1, elapsed / 1850);
+        const eased = 1 - Math.pow(1 - p, 2);
+        const val = Math.round(eased * 100);
+        if (pctEl) pctEl.textContent = String(val).padStart(2, '0') + '%';
+        if (phaseEl) {
+          if (val >= 85) phaseEl.textContent = 'Portfolio Ready';
+          else if (val >= 40) phaseEl.textContent = 'Loading profile';
+        }
+        if (p < 1) requestAnimationFrame(tickIntro);
+      }
+      requestAnimationFrame(tickIntro);
+
+      const timer = setTimeout(dismissIntro, HOLD_MS);
+      setTimeout(dismissIntro, 2750);
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          clearTimeout(timer);
+          dismissIntro();
+        });
+      }
+
+      curtain.addEventListener('click', () => {
+        clearTimeout(timer);
+        dismissIntro();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (finished) return;
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          clearTimeout(timer);
+          dismissIntro();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
